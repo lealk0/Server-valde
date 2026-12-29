@@ -29,3 +29,12 @@ Para cambiar bloques usa `python motor/local.py editar "Casino" cambios.json`. E
 Guarda los cambios compartidos entre parcelas en `datos/cambios45.json`. Para deshacer una edición, vuelve a aplicar el bloque original. El índice y las alturas originales describen la base 0.45. La consulta local incorpora las ediciones pendientes. Las parcelas solapadas pueden incluir partes de edificios cercanos.
 
 Solo cuando necesites el pueblo completo ejecuta `python motor/local.py exportar Valdeluz-editado.schem`. Requiere un destino nuevo. Conserva la base 0.45 intacta. Para comprobar el motor ejecuta `python motor/test_local.py`. La prueba usa archivos temporales.
+
+## Revisión arquitectónica
+
+- `python motor/local.py revisar Parra` muestra las incidencias actuales en coordenadas XYZ del schematic.
+- `python motor/local.py simular Parra cambios.json` calcula las nuevas alertas sin guardar los cambios.
+- `python motor/local.py editar Parra cambios.json` comprueba la edición antes de guardarla y muestra avisos sin impedir rediseños deliberados.
+- `python motor/test_arquitectura.py` reproduce las revisiones 0.47 a 0.50 en memoria y comprueba los casos de regresión.
+
+Consulta el [análisis de la Casa de la Parra](motor/Parra.md) para distinguir las reglas generales de las que dependen de esta casa.

@@ -46,25 +46,46 @@ def parcela(nombre, aplicar=True):
                 poner(a,p,i-x,y,j-z,v)
     return a,p
 
-def editar(nombre,lista):
+def revisar(nombre):
+    from arquitectura import auditar
+    return auditar(nombre,*parcela(nombre),LOTS[nombre])
+
+def editar(nombre,lista,*,simular=False):
     # Las coordenadas compartidas por dos parcelas tienen un único valor.
     x,X,z,Z = LOTS[nombre]
     a,p = parcela(nombre,False)
+    from arquitectura import auditar, cambios_de_vidrio, texto
+    antes,estados = a.copy(),p.copy()
     delta = cambios()
+    for pos,estado in delta.items():
+        i,y,j=map(int,pos.split(','))
+        if x<=i<=X and z<=j<=Z:
+            poner(antes,estados,i-x,y,j-z,estado)
+    despues = antes.copy()
     for i,y,j,v in lista:
         if not (x<=i<=X and z<=j<=Z and 0<=y<len(a)):
             raise ValueError('Fuera de la parcela')
         v = v.removeprefix('minecraft:')
         if not re.fullmatch(r'[a-z0-9_]+(\[[a-z0-9_=,]+\])?',v):
             raise ValueError('Formato de bloque incorrecto')
+        poner(despues,estados,i-x,y,j-z,v)
         key = f'{i},{y},{j}'
         if p[a[y,j-z,i-x]]==v:
             delta.pop(key,None)
         else:
             delta[key] = v
+    limites=LOTS[nombre]
+    nuevos=auditar(nombre,despues,estados,limites)-auditar(nombre,antes,estados,limites)
+    nuevos.update(cambios_de_vidrio(antes,despues,estados,limites))
+    if nuevos:
+        print('Avisos nuevos de arquitectura',file=sys.stderr)
+        print(texto(nuevos),file=sys.stderr)
+    if simular:
+        return nuevos
     tmp = PATCH.with_suffix('.tmp')
     tmp.write_text(json.dumps(delta,indent=2,sort_keys=True)+'\n',encoding='utf8')
     tmp.replace(PATCH)
+    return nuevos
 
 def exportar(path):
     with np.load(CACHE,allow_pickle=False) as f:
@@ -83,6 +104,14 @@ if __name__=='__main__':
     cmd,*args = sys.argv[1:]
     if cmd=='preparar':
         preparar()
+    elif cmd=='revisar':
+        from arquitectura import texto
+        avisos=revisar(args[0])
+        print(len(avisos),'avisos')
+        print(texto(avisos))
+    elif cmd=='simular':
+        avisos=editar(args[0],json.loads(Path(args[1]).read_text(encoding='utf8')),simular=True)
+        print(len(avisos),'avisos nuevos. No se guardaron cambios.')
     elif cmd=='editar':
         editar(args[0],json.loads(Path(args[1]).read_text(encoding='utf8')))
     elif cmd=='exportar':
@@ -98,4 +127,4 @@ if __name__=='__main__':
         print(nombre,LOTS[nombre],a.size,'posiciones',sum(c.values()),'bloques')
         print(c.most_common(10))
     else:
-        raise SystemExit('Opciones: preparar, ver, editar, exportar')
+        raise SystemExit('Opciones: preparar, ver, revisar, simular, editar, exportar')
