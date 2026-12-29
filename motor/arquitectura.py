@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import label
 from centrado import revisar_tramos
+from aperturas import revisar as revisar_aperturas
 
 VENTANAS = json.loads((Path(__file__).resolve().parents[1]/'datos/ventanas.json').read_text(encoding='utf8'))
 NORMAL = {'N':(0,-1),'S':(0,1),'E':(1,0),'O':(-1,0)}
@@ -24,6 +25,8 @@ def auditar(nombre, matriz, paleta, limites):
 
     def revisar(clave,x,y,z):
         avisos.add((clave,int(x),int(y),int(z)))
+
+    revisar_aperturas(nombre,bloque,revisar)
 
     # Las piezas que alcanzan el borde pueden tener apoyo en la parcela vecina.
     masas,_ = label(matriz != paleta.index('air'))
