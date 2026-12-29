@@ -1,4 +1,4 @@
-"""Ficha local de la casa 0.53. Coordenadas relativas al lote en X y Z."""
+"""Ficha local de la casa 0.54. Coordenadas relativas al lote en X y Z."""
 from collections import Counter, defaultdict
 from pathlib import Path
 import json
@@ -75,6 +75,26 @@ def piezas():
         yield 'tejado','caballete',(11,29,z),'dark_oak_planks'
         for x,cara in ((1,'east'),(21,'west')):
             yield 'tejado','alero',(x,19,z),f'dark_oak_stairs[facing={cara},half=bottom]'
+    # El remate secundario termina en el muro, sin invadir el interior.
+    for z in range(20,23):
+        yield 'fronton','cumbrera',(11,23,z),'dark_oak_slab[type=bottom]'
+        yield 'fronton','altura',(11,24,z),'air'
+        for distancia in range(1,5):
+            for signo,cara in ((-1,'east'),(1,'west')):
+                x=11+signo*distancia
+                yield 'fronton','pendiente',(x,23-distancia,z),f'dark_oak_stairs[facing={cara},half=bottom,shape=straight]'
+    for x in range(10,13):
+        yield 'fronton','dintel',(x,21,21),M['pilar']+'[axis=x]'
+        yield 'fronton','borde',(x,21,22),'dark_oak_slab[type=top]'
+        for y in (18,19,20):
+            yield 'fronton','luz',(x,y,22),'air'
+    yield 'fronton','cierre',(11,22,22),'dark_oak_planks'
+    for y in range(21,25):
+        yield 'fronton','eje',(11,y,19),M['pilar']+'[axis=y]'
+        for x in (10,12):
+            yield 'fronton','encuentro',(x,y,19),'calcite'
+    for d in range(-4,5):
+        yield 'fronton','interior',(11+d,23-abs(d),18),'air'
     for x in (10,12):
         for y in (21,22):
             yield 'atico','vidrio',(x,y,6),M['vidrio']
@@ -97,7 +117,7 @@ def analizar(a,p,limites):
         if bloque not in nombre.split('|'):
             motivo='ausente' if bloque=='air' else 'obstruido' if nombre=='air' else 'material'
         else:
-            defecto={'axis':'y','type':'bottom','half':'bottom','open':'false','facing':'north','hanging':'false'}
+            defecto={'shape':'straight','axis':'y','type':'bottom','half':'bottom','open':'false','facing':'north','hanging':'false'}
             for propiedad,valor in requisitos.items():
                 if props.get(propiedad,defecto.get(propiedad))!=valor:
                     motivo=propiedad

@@ -12,12 +12,23 @@ for estado,puntos in json.loads((local.ROOT/'pruebas/guardabosques53.json').read
         local.poner(a,p,x,y,z,estado)
 
 
-def probar():
-    assert not analizar(a,p,limites)[1]
+def probar(a=a):
+    errores53=analizar(a,p,limites)[1]
+    assert errores53 and all(k.startswith('guarda_fronton_') for (k,*_),_,_ in errores53)
+    actual=a.copy()
+    for x,y,z,v in json.loads((local.ROOT/'pruebas/guardabosques54.json').read_text()):
+        local.poner(actual,p,x-limites[0],y,z-limites[2],v)
+    assert not analizar(actual,p,limites)[1]
+    a=actual
     assert not list(comparar_ventanas(a,p))
     base=auditar(nombre,a,p,limites)
     assert sum(t[0]=='ventana_descentrada' for t in base)==2
     casos=[
+        (10,23,19,'spruce_stairs[facing=east]','fronton_encuentro_material'),
+        (11,24,22,'dark_oak_slab','fronton_altura_obstruido'),
+        (10,22,21,'dark_oak_stairs[facing=west]','fronton_pendiente_facing'),
+        (11,21,22,'air','fronton_borde_ausente'),
+        (11,23,18,'dark_oak_planks','fronton_interior_obstruido'),
         (2,12,7,'oak_trapdoor[facing=west,open=true]','lateral_postigo_material'),
         (2,13,7,'spruce_trapdoor[facing=east,open=true]','lateral_postigo_facing'),
         (2,12,7,'spruce_trapdoor[facing=west,open=false]','lateral_postigo_open'),
