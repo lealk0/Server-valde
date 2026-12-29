@@ -1,0 +1,390 @@
+{
+  "puntos_xyz": {
+    "Puerta oeste": [
+      3,
+      11,
+      165
+    ],
+    "Pozo": [
+      43,
+      11,
+      161
+    ],
+    "Mirador": [
+      23,
+      11,
+      156
+    ],
+    "Lonja": [
+      54,
+      11,
+      152
+    ],
+    "Herrería": [
+      79,
+      11,
+      151
+    ],
+    "Taberna": [
+      23,
+      11,
+      181
+    ],
+    "Tienda roja": [
+      58,
+      11,
+      178
+    ],
+    "Tienda turquesa": [
+      67,
+      11,
+      178
+    ],
+    "Tienda naranja": [
+      76,
+      11,
+      178
+    ],
+    "Paseo verde": [
+      92,
+      11,
+      183
+    ],
+    "Molino": [
+      58,
+      19,
+      25
+    ],
+    "Ayuntamiento": [
+      130,
+      11,
+      136
+    ],
+    "Casino": [
+      135,
+      11,
+      203
+    ],
+    "Reloj": [
+      130,
+      11,
+      168
+    ],
+    "Casa norte": [
+      79,
+      11,
+      108
+    ],
+    "Casa del jardín": [
+      97,
+      11,
+      112
+    ],
+    "Casa sur": [
+      21,
+      11,
+      220
+    ],
+    "Casa de pizarra": [
+      53,
+      11,
+      221
+    ],
+    "Local verde": [
+      162,
+      11,
+      157
+    ],
+    "Local azul": [
+      168,
+      11,
+      181
+    ],
+    "Reserva": [
+      126,
+      11,
+      94
+    ],
+    "Puerta este": [
+      178,
+      11,
+      168
+    ],
+    "Salida sur": [
+      76,
+      11,
+      238
+    ],
+    "Armería": [
+      14,
+      2,
+      200
+    ],
+    "Botica clandestina": [
+      32,
+      2,
+      200
+    ],
+    "Pasillo subterráneo": [
+      23,
+      2,
+      199
+    ],
+    "Casa del nogal 1": [
+      79,
+      11,
+      98
+    ],
+    "Casa del nogal 2": [
+      79,
+      16,
+      98
+    ],
+    "Casa del nogal 3": [
+      79,
+      16,
+      107
+    ],
+    "Casa del nogal 4": [
+      79,
+      16,
+      112
+    ],
+    "Casa del cobre 1": [
+      97,
+      11,
+      104
+    ],
+    "Casa del cobre 2": [
+      97,
+      16,
+      104
+    ],
+    "Casa del cobre 3": [
+      97,
+      16,
+      111
+    ],
+    "Casa del cobre 4": [
+      97,
+      16,
+      116
+    ],
+    "Casa de la parra 1": [
+      21,
+      11,
+      229
+    ],
+    "Casa de la parra 2": [
+      21,
+      16,
+      229
+    ],
+    "Casa de la parra 3": [
+      21,
+      16,
+      221
+    ],
+    "Casa de la pizarra 1": [
+      53,
+      11,
+      231
+    ],
+    "Casa de la pizarra 2": [
+      53,
+      16,
+      231
+    ],
+    "Casa de la pizarra 3": [
+      53,
+      16,
+      222
+    ],
+    "Casa de la pizarra 4": [
+      53,
+      16,
+      217
+    ],
+    "Atrio de Santa Clara": [
+      171,
+      11,
+      134
+    ],
+    "Nave de Santa Clara": [
+      171,
+      11,
+      117
+    ],
+    "Ábside": [
+      171,
+      11,
+      111
+    ],
+    "Base del campanario": [
+      175,
+      11,
+      126
+    ],
+    "Casa del tintorero": [
+      207,
+      11,
+      150
+    ],
+    "Casa del tintorero · fondo": [
+      207,
+      11,
+      140
+    ],
+    "Archivo del bosque": [
+      243,
+      11,
+      148
+    ],
+    "Archivo del bosque · fondo": [
+      243,
+      11,
+      136
+    ],
+    "Panadería": [
+      208,
+      11,
+      186
+    ],
+    "Panadería · fondo": [
+      208,
+      11,
+      195
+    ],
+    "Casa de los mapas": [
+      243,
+      11,
+      188
+    ],
+    "Casa de los mapas · fondo": [
+      243,
+      11,
+      197
+    ],
+    "Refugio del guardabosques": [
+      208,
+      11,
+      88
+    ],
+    "Refugio del guardabosques · fondo": [
+      208,
+      11,
+      80
+    ],
+    "Invernadero": [
+      243,
+      11,
+      91
+    ],
+    "Invernadero · fondo": [
+      243,
+      11,
+      82
+    ],
+    "Puente": [
+      188,
+      11,
+      168
+    ],
+    "Caja verde": [
+      212,
+      11,
+      45
+    ],
+    "Caja azul": [
+      217,
+      11,
+      42
+    ],
+    "Caja dorada": [
+      223,
+      11,
+      41
+    ],
+    "Caja morada": [
+      229,
+      11,
+      42
+    ],
+    "Caja roja": [
+      234,
+      11,
+      45
+    ],
+    "Plaza del roble": [
+      223,
+      11,
+      46
+    ]
+  },
+  "distancia": {
+    "Puerta oeste": 0,
+    "Pozo": 44,
+    "Mirador": 29,
+    "Lonja": 64,
+    "Herrería": 90,
+    "Taberna": 36,
+    "Tienda roja": 68,
+    "Tienda turquesa": 77,
+    "Tienda naranja": 86,
+    "Paseo verde": 109,
+    "Molino": 195,
+    "Ayuntamiento": 156,
+    "Casino": 170,
+    "Reloj": 130,
+    "Casa norte": 133,
+    "Casa del jardín": 147,
+    "Casa sur": 73,
+    "Casa de pizarra": 106,
+    "Local verde": 169,
+    "Local azul": 181,
+    "Reserva": 194,
+    "Puerta este": 178,
+    "Salida sur": 146,
+    "Armería": 76,
+    "Botica clandestina": 74,
+    "Pasillo subterráneo": 66,
+    "Casa del nogal 1": 143,
+    "Casa del nogal 2": 151,
+    "Casa del nogal 3": 148,
+    "Casa del nogal 4": 153,
+    "Casa del cobre 1": 155,
+    "Casa del cobre 2": 163,
+    "Casa del cobre 3": 162,
+    "Casa del cobre 4": 167,
+    "Casa de la parra 1": 84,
+    "Casa de la parra 2": 88,
+    "Casa de la parra 3": 86,
+    "Casa de la pizarra 1": 118,
+    "Casa de la pizarra 2": 122,
+    "Casa de la pizarra 3": 119,
+    "Casa de la pizarra 4": 124,
+    "Atrio de Santa Clara": 199,
+    "Nave de Santa Clara": 216,
+    "Ábside": 222,
+    "Base del campanario": 217,
+    "Casa del tintorero": 221,
+    "Casa del tintorero · fondo": 231,
+    "Archivo del bosque": 259,
+    "Archivo del bosque · fondo": 271,
+    "Panadería": 226,
+    "Panadería · fondo": 235,
+    "Casa de los mapas": 263,
+    "Casa de los mapas · fondo": 272,
+    "Refugio del guardabosques": 288,
+    "Refugio del guardabosques · fondo": 296,
+    "Invernadero": 316,
+    "Invernadero · fondo": 325,
+    "Puente": 188,
+    "Caja verde": 335,
+    "Caja azul": 343,
+    "Caja dorada": 346,
+    "Caja morada": 351,
+    "Caja roja": 353,
+    "Plaza del roble": 341
+  }
+}
