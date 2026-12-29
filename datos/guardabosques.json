@@ -1,0 +1,32 @@
+{
+  "version": "0.53",
+  "origen_xz": [197,72],
+  "materiales": {
+    "postigo": "spruce_trapdoor",
+    "vidrio": "orange_stained_glass",
+    "muro": "calcite",
+    "repisa": "spruce_slab[type=top]",
+    "pilar": "stripped_dark_oak_log",
+    "poste_porche": "stripped_spruce_log",
+    "farol": "lantern[hanging=true]",
+    "cornisa": "dark_oak_slab[type=top]"
+  },
+  "ventanas": [
+    {"grupo":"lateral","cara":"west","plano":3,"inicios":[7,11,15],"pisos":[12,17],"ancho":3},
+    {"grupo":"lateral","cara":"east","plano":19,"inicios":[7,11],"pisos":[12,17],"ancho":3},
+    {"grupo":"trasera","cara":"north","plano":6,"inicios":[4,16],"pisos":[12],"ancho":3},
+    {"grupo":"trasera","cara":"north","plano":6,"inicios":[4,8,12,16],"pisos":[17],"ancho":3},
+    {"grupo":"porche","cara":"south","plano":19,"inicios":[4,15],"pisos":[12,17],"ancho":4},
+    {"grupo":"torre","cara":"east","plano":20,"inicios":[16],"pisos":[12,17,22],"ancho":3},
+    {"grupo":"buhardilla","cara":"west","plano":3,"inicios":[9],"pisos":[21],"ancho":4}
+  ],
+  "postes_porche": [3,8,14,19],
+  "jardineras": [4,15],
+  "excepciones": {
+    "porche_alto":"La cubierta del porche sustituye la repisa individual.",
+    "torre":"El zócalo de la planta baja usa ladrillos de piedra.",
+    "buhardilla":"El vidrio queda entre dos troncos.",
+    "atico":"Dos vidrios flanquean un poste central. Conservar la revisión de centrado individual.",
+    "entrada":"El paso central debe permanecer despejado."
+  }
+}

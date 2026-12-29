@@ -104,6 +104,9 @@ if __name__=='__main__':
     cmd,*args = sys.argv[1:]
     if cmd=='preparar':
         preparar()
+    elif cmd=='guardabosques':
+        from guardabosques import informe
+        informe(*parcela('Guardabosques'),LOTS['Guardabosques'])
     elif cmd=='centrar':
         from centrado import propuestas
         nombre=args[0]
@@ -139,4 +142,4 @@ if __name__=='__main__':
         print(nombre,LOTS[nombre],a.size,'posiciones',sum(c.values()),'bloques')
         print(c.most_common(10))
     else:
-        raise SystemExit('Opciones: preparar, ver, centrar, revisar, simular, editar, exportar')
+        raise SystemExit('Opciones: preparar, ver, guardabosques, centrar, revisar, simular, editar, exportar')

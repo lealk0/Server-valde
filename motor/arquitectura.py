@@ -13,6 +13,9 @@ def auditar(nombre, matriz, paleta, limites):
     tipos = np.array([v.split('[')[0] for v in paleta], dtype=object)
     forma = matriz.shape
     avisos = revisar_tramos(matriz, paleta, limites)
+    if nombre == "Guardabosques":
+        from guardabosques import analizar
+        avisos.update(aviso for aviso,_,_ in analizar(matriz,paleta,limites)[1])
 
     def bloque(x,y,z):
         if 0<=y<forma[0] and 0<=z-z0<forma[1] and 0<=x-x0<forma[2]:

@@ -48,3 +48,16 @@ Usa `python motor/local.py centrar Mirador` para consultar las coordenadas inici
 La detección automática busca vidrio contiguo entre postes, con ambos ejes del muro. Los postigos sirven para orientar la comprobación de repisas y salientes a dos bloques. Arcos, ventanas dobles y asimetrías intencionales necesitan revisión visual. El motor avisa sin reconstruir la fachada.
 
 Ejecuta `python motor/test_centrado.py` para reproducir las revisiones 0.52 y 0.53 desde la base 0.45. Las pruebas usan copias en memoria y conservan los dos avisos del ático.
+
+### Identidad del Guardabosques 0.53
+
+La ficha `datos/guardabosques.json` y el módulo `motor/guardabosques.py` se aplican exclusivamente a esta parcela. La base del pueblo permanece en 0.45. El archivo de cambios incluye la casa 0.53.
+
+- `python motor/local.py guardabosques` resume los materiales por elemento y muestra las diferencias en coordenadas del pueblo. Las sustituciones sugeridas requieren revisión.
+- `python motor/local.py revisar Guardabosques` combina identidad y geometría. Las simulaciones y ediciones muestran avisos nuevos.
+- `python motor/local.py centrar Guardabosques` propone márgenes y dimensiones. No cambia la parcela.
+- `python motor/test_identidad.py` prueba la referencia 0.53, la versión anterior y alteraciones puntuales en memoria.
+
+La ficha fija la posición de los paños. El motor compara los dos niveles de cada ventana, normaliza la orientación respecto a la pared y señala variantes cuando más de la mitad de su grupo coincide. Comprueba además materiales y estados contra la referencia, incluso si se sustituyen todos los postigos a la vez. La piedra inferior de la torre, el alero sobre el porche y la buhardilla tienen reglas propias. Los dos vidrios del ático se examinan como pareja y siguen generando avisos geométricos individuales.
+
+Los controles se limitan a los elementos registrados, con excepciones para las intersecciones de cubiertas. Al redimensionar el edificio hay que actualizar la ficha y las posiciones de las piezas estructurales. Las propuestas son orientativas y no desplazan paredes automáticamente.
