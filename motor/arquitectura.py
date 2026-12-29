@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import label
+from centrado import revisar_tramos
 
 VENTANAS = json.loads((Path(__file__).resolve().parents[1]/'datos/ventanas.json').read_text(encoding='utf8'))
 NORMAL = {'N':(0,-1),'S':(0,1),'E':(1,0),'O':(-1,0)}
@@ -11,7 +12,7 @@ def auditar(nombre, matriz, paleta, limites):
     x0,_,z0,_ = limites
     tipos = np.array([v.split('[')[0] for v in paleta], dtype=object)
     forma = matriz.shape
-    avisos = set()
+    avisos = revisar_tramos(matriz, paleta, limites)
 
     def bloque(x,y,z):
         if 0<=y<forma[0] and 0<=z-z0<forma[1] and 0<=x-x0<forma[2]:

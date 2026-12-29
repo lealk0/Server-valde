@@ -38,3 +38,13 @@ Solo cuando necesites el pueblo completo ejecuta `python motor/local.py exportar
 - `python motor/test_arquitectura.py` reproduce las revisiones 0.47 a 0.50 en memoria y comprueba los casos de regresión.
 
 Consulta el [análisis de la Casa de la Parra](motor/Parra.md) para distinguir las reglas generales de las que dependen de esta casa.
+
+### Centrado de ventanas
+
+Al revisar, simular o editar, el motor mide por separado los dos márgenes de cada hueco entre postes verticales de madera. Una ventana puede estar alineada con la del piso inferior y seguir desplazada en su propio tramo. La simetría global tampoco garantiza que cada tramo esté centrado.
+
+Usa `python motor/local.py centrar Mirador` para consultar las coordenadas iniciales del tramo, los márgenes y las opciones sin escribir bloques. La terna indica margen, vidrio y margen. Para un tramo de tres bloques con dos de vidrio se puede elegir 1 + 1 + 1 o ampliar a 1 + 2 + 1. En Python, `centrado.distribuir(ancho, vidrio)` rechaza márgenes fraccionarios.
+
+La detección automática busca vidrio contiguo entre postes, con ambos ejes del muro. Los postigos sirven para orientar la comprobación de repisas y salientes a dos bloques. Arcos, ventanas dobles y asimetrías intencionales necesitan revisión visual. El motor avisa sin reconstruir la fachada.
+
+Ejecuta `python motor/test_centrado.py` para reproducir las revisiones 0.52 y 0.53 desde la base 0.45. Las pruebas usan copias en memoria y conservan los dos avisos del ático.

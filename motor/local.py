@@ -104,6 +104,18 @@ if __name__=='__main__':
     cmd,*args = sys.argv[1:]
     if cmd=='preparar':
         preparar()
+    elif cmd=='centrar':
+        from centrado import propuestas
+        nombre=args[0]
+        anterior={}
+        for x,y,z,n,v,izq,der,opcion,nuevo in propuestas(*parcela(nombre),LOTS[nombre]):
+            key=(x,z,n,v,izq,der)
+            ultimo=anterior.get(key)
+            anterior[key]=y
+            if ultimo==y-1:
+                continue
+            print(f'X={x} Y={y} Z={z} | tramo {n} | vidrio {v} | márgenes {izq} y {der} | '
+                  f'opción {opcion} | para mantener {v} con dos márgenes, tramo {nuevo}')
     elif cmd=='revisar':
         from arquitectura import texto
         avisos=revisar(args[0])
@@ -127,4 +139,4 @@ if __name__=='__main__':
         print(nombre,LOTS[nombre],a.size,'posiciones',sum(c.values()),'bloques')
         print(c.most_common(10))
     else:
-        raise SystemExit('Opciones: preparar, ver, revisar, simular, editar, exportar')
+        raise SystemExit('Opciones: preparar, ver, centrar, revisar, simular, editar, exportar')
