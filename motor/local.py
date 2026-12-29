@@ -11,6 +11,7 @@ BASE = ROOT/'mapas/Valdeluz45.schem'
 CACHE = DATA/'sectores45.npz'
 PATCH = DATA/'cambios45.json'
 LOTS = json.loads((DATA/'parcelas.json').read_text(encoding='utf8'))
+LOTS["Parra"] = [10,34,213,238]
 LOTS['Calle japonesa'] = [44,91,173,208]
 
 def preparar():
