@@ -19,3 +19,13 @@ python motor/verificar.py
 Si cambia el mapa se vuelve a leer y se reutilizan fichas con la misma geometría y paleta. Si no cambia, se consulta el índice guardado. La verificación reconstruye 0.42 a 0.45 desde la base 0.41 en una carpeta temporal y compara bloques y paleta. También simula recorridos desde la puerta oeste. No sustituye una prueba dentro de Minecraft.
 
 El repositorio incluye el motor de edición y análisis. Los renderizados, el Taller y los paquetes externos de assets quedan fuera para mantenerlo ligero.
+
+## Trabajo por parcela
+
+Para consultar una zona usa `python motor/local.py ver "Casino"`. Los sectores de 16 × 16 están preparados en `datos/sectores45.npz`. Solo se descomprimen los sectores que tocan la parcela. Para acceder a la matriz desde Python usa `local.parcela(nombre)` desde motor. Devuelve bloques en orden Y, Z, X y la paleta.
+
+Para cambiar bloques usa `python motor/local.py editar "Casino" cambios.json`. El archivo de entrada es una lista de filas como `[[159,13,201,"minecraft:orange_stained_glass"]]`. Usa coordenadas X, Y, Z del schematic completo y estados válidos de Java 1.20.1. El programa revisa los límites y el formato básico, sin validar el catálogo de Minecraft. Solo admite bloques simples sin datos NBT adicionales.
+
+Guarda los cambios compartidos entre parcelas en `datos/cambios45.json`. Para deshacer una edición, vuelve a aplicar el bloque original. El índice y las alturas originales describen la base 0.45. La consulta local incorpora las ediciones pendientes. Las parcelas solapadas pueden incluir partes de edificios cercanos.
+
+Solo cuando necesites el pueblo completo ejecuta `python motor/local.py exportar Valdeluz-editado.schem`. Requiere un destino nuevo. Conserva la base 0.45 intacta. Para comprobar el motor ejecuta `python motor/test_local.py`. La prueba usa archivos temporales.
