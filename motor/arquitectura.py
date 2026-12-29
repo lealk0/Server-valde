@@ -69,6 +69,10 @@ def auditar(nombre, matriz, paleta, limites):
                     if not paso:
                         revisar('jamba_abierta',xx,yy,zz)
 
+    if nombre=='Mirador':
+        from fronton_mirador import revisar as revisar_fronton
+        revisar_fronton(bloque,revisar)
+
     if nombre=='Parra':
         for x in (29,32):
             for y in (12,13,14,16,17,18):
