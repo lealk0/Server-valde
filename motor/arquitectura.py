@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import label
+from cubiertas import revisar as revisar_cubierta
 from centrado import revisar_tramos
 from aperturas import revisar as revisar_aperturas
 
@@ -14,6 +15,7 @@ def auditar(nombre, matriz, paleta, limites):
     tipos = np.array([v.split('[')[0] for v in paleta], dtype=object)
     forma = matriz.shape
     avisos = revisar_tramos(matriz, paleta, limites)
+    avisos.update(revisar_cubierta(nombre,matriz,paleta,limites))
     if nombre == "Guardabosques":
         from guardabosques import analizar
         avisos.update(aviso for aviso,_,_ in analizar(matriz,paleta,limites)[1])
