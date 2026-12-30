@@ -35,7 +35,11 @@ def envolvente(tramos):
 
 JARDIN=(DosAguas('z',162,23,144,161,7),
         DosAguas('x',153,19,153,174,3))
-PLANOS={'Local del jardín':JARDIN}
+PASEO=(DosAguas('x',185,22,160,176,7),
+       DosAguas('z',168,22,177,185,6),
+       DosAguas('z',168,20,185,193,4),
+       DosAguas('x',183,17,156,161,3))
+PLANOS={'Local del jardín':JARDIN, 'Local del paseo':PASEO}
 
 def revisar(nombre,a,p,limites):
     tramos=PLANOS.get(nombre,())
