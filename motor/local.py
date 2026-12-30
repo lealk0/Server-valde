@@ -11,6 +11,7 @@ BASE = ROOT/'mapas/Valdeluz45.schem'
 CACHE = DATA/'sectores45.npz'
 PATCH = DATA/'cambios45.json'
 LOTS = json.loads((DATA/'parcelas.json').read_text(encoding='utf8'))
+LOTS['Herrería'] = [67,94,136,157]
 LOTS['Pizarra'] = [36,63,215,236]
 LOTS['Nogal'] = [66,89,90,114]
 LOTS['Mirador'] = [10,36,138,163]
